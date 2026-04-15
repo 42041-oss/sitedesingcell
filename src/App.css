@@ -1,0 +1,227 @@
+:root {
+  --primary-yellow: #fde047;
+  --bg-color: #ffffff;
+  --text-main: #1a1a1a;
+  --text-muted: #9ca3af;
+  --glow-pink: rgba(255, 105, 180, 0.7); 
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f3f4f6;
+  display: flex;
+  justify-content: center;
+}
+
+.mobile-container {
+  background: var(--bg-color);
+  width: 100%;
+  max-width: 1024px;
+  min-height: 100vh;
+  position: relative;
+  padding: 20px;
+  padding-bottom: 120px;
+  margin: 0 auto;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  margin-top: 20px;
+}
+
+.header-top h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.filter-button {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: white;
+}
+
+.tabs {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  font-weight: 600;
+}
+
+.tabs button.active {
+  color: var(--text-main);
+}
+
+.tabs .dot {
+  width: 4px;
+  height: 4px;
+  background: var(--primary-yellow);
+  border-radius: 50%;
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.card {
+  height: 350px;
+  border-radius: 40px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 10%, transparent 70%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  color: white;
+}
+
+.card-content h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.price span {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.location {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 15px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-take-look {
+  background: white;
+  color: black;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 5px var(--glow-pink); }
+  50% { box-shadow: 0 0 20px var(--glow-pink), 0 0 30px var(--glow-pink); }
+  100% { box-shadow: 0 0 5px var(--glow-pink); }
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animated-btn {
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+.btn-take-look:hover,
+.filter-button:hover {
+  transform: scale(1.05);
+  animation: none;
+  box-shadow: 0 0 25px var(--glow-pink);
+}
+
+.animated-icon {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.active-nav.animated-icon {
+  animation: slowRotate 10s linear infinite;
+  filter: drop-shadow(0 0 8px var(--glow-pink));
+}
+
+.nav-item.animated-icon:not(.active-nav):hover {
+  transform: scale(1.2) translateY(-5px);
+  filter: drop-shadow(0 0 10px var(--glow-pink));
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 500px;
+  background: rgba(248, 248, 248, 0.95);
+  height: 80px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  padding: 0 15px;
+  backdrop-filter: blur(5px);
+  z-index: 100;
+}
+
+.active-nav {
+  background: black;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.logo-brand {
+  font-weight: 800;
+  font-size: 1rem;
+}
